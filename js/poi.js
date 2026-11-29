@@ -1,11 +1,12 @@
-// Association des types aux icônes
+// Association des identifiants de types aux icônes
 const icons = {
-    "Boss": red,
-    "Run&Gun": gre,
-    "PNJ": blu
+    1: red, // Boss : rouge
+    2: blu, // PNJ : bleu
+    3: gre, // Shop : vert
+    4: pur  // Mausolées : violet
 };
 
-// Fonction de récupération des POI
+// Récupération des POI
 async function loadPOI() {
     try {
         const response = await fetch("api/poi.php?map_id=1");
@@ -21,13 +22,21 @@ async function loadPOI() {
         }
 
         pois.forEach(poi => {
-            const icon = icons[poi.type_name];
+
+            // Sélection de l'icône par identifiant
+            const icon = icons[Number(poi.poi_type_id)];
 
             if (!icon) {
-                console.warn("Type inconnu :", poi.type_name);
+                console.warn(
+                    "Type de POI inconnu :",
+                    poi.poi_type_id,
+                    poi.type_name,
+                    poi.name
+                );
                 return;
             }
 
+            // Création du marqueur
             const marker = L.marker(
                 [
                     h - Number(poi.position_Y),
@@ -36,6 +45,7 @@ async function loadPOI() {
                 { icon: icon }
             ).addTo(map);
 
+            // Informations du POI
             marker.bindPopup(`
                 <b>${poi.name}</b>
                 <p>${poi.description ?? ""}</p>
@@ -51,7 +61,7 @@ async function loadPOI() {
             });
         });
 
-        console.log(pois.length + " POI chargés !");
+        console.log(pois.length + " POI récupérés !");
 
     } catch (error) {
         console.error("Impossible de charger les POI :", error);
