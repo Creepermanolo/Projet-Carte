@@ -3,7 +3,8 @@ const icons = {
     1: red, // Boss : rouge
     2: blu, // PNJ : bleu
     3: gre, // Shop : vert
-    4: pur  // Mausolées : violet
+    4: pur,  // Mausolées : violet
+    5: ora  // Run&Gun
 };
 
 // Récupération des POI
@@ -59,12 +60,101 @@ async function loadPOI() {
             marker.on("mouseout", function () {
                 this.closePopup();
             });
+            marker.on("click", function () {
+                afficherDetailsPOI(poi.poi_id);
+            });
         });
 
         console.log(pois.length + " POI récupérés !");
 
     } catch (error) {
         console.error("Impossible de charger les POI :", error);
+    }
+}
+
+async function afficherDetailsPOI(poiId) {
+    try {
+        console.log("Récupération du POI :", poiId);
+
+        const response = await fetch(
+            "api/get_poi_details.php?poi_id=" + poiId
+        );
+
+        console.log("Réponse HTTP :", response.status);
+
+        if (!response.ok) {
+            throw new Error("Erreur HTTP : " + response.status);
+        }
+
+        const data = await response.json();
+
+        console.log("Données reçues :", data);
+
+
+        const info = document.getElementById("info");
+
+        info.replaceChildren();
+
+        if(data.npc_description){
+            const description_pnj = document.createElement("h2");
+            description_pnj.textContent = data.npc_description;
+
+            info.append(description_pnj);
+        }
+        else if (data.lore){
+        const titre = document.createElement("h2");
+        titre.textContent = data.lore ?? "";
+
+        const particularities = document.createElement("p");
+        particularities.textContent = data.particularities ?? "";
+
+        const statistics = document.createElement("p");
+        statistics.textContent = data.statistics ?? "";
+
+        const buttontips = document.createElement("button");
+        buttontips.textContent = "Spoiler : astuces";
+
+        const tips = document.createElement("p");
+        tips.textContent = data.tips ?? "";
+        tips.style.display = "none";
+
+        buttontips.addEventListener("click", function(){
+            if(tips.style.display == "none"){
+                tips.style.display = "block";
+                buttontips.textContent = "Masquer les astuces";
+            } 
+            else{
+                tips.style.display = "none";
+                buttontips.textContent = "Spoiler : astuces";
+            }
+
+        });
+
+        info.append(titre, particularities, statistics, buttontips, tips);
+        } 
+        else if(data.items){
+            const titre_shop = document.createElement("h2");
+            titre_shop.textContent = data.name;
+
+            info.append(titre_shop);
+
+            data.items.forEach(item => {
+
+                const name_item = document.createElement("h2");
+                name_item.textContent = item.item_name;
+
+                const description_item = document.createElement("p");
+                description_item.textContent = item.item_description;
+
+                const prix = document.createElement("p");
+                prix.textContent = "Prix : " + item.item_price;
+
+                info.append(name_item, description_item, prix);
+            })
+        }
+
+    } catch (error) {
+        console.error("Erreur lors de l'affichage du POI :", error);
     }
 }
 

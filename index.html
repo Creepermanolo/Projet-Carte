@@ -67,6 +67,10 @@
         maxBoundsViscosity: 1.0
       });
 
+      map.on("click", function() {
+        document.getElementById("info").replaceChildren();
+      });
+
       
 
       const bounds = [[0, 0], [h, w]]; // [y, x]
@@ -84,7 +88,7 @@
       var cya = L.icon({iconUrl:'ico_cya.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
       var azu = L.icon({iconUrl:'ico_azu.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
       var blu = L.icon({iconUrl:'ico_blue.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
-      var pur = L.icon({iconUrl:'ico_pur.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
+      var pur = L.icon({iconUrl:'ico_purple.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
       var mag = L.icon({iconUrl:'ico_mag.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
       var pin = L.icon({iconUrl:'ico_pin.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
 
@@ -128,7 +132,7 @@
     z-index: 9999;
     pointer-events: none;
     mix-blend-mode: normal;
-    opacity: 0.1;">
+    opacity: 0.035;">
   <img class="texture-overlay" src="tv-old.gif" alt="" aria-hidden="true" style=" position: fixed;
     inset: 0;
     width: 100%;
@@ -139,7 +143,7 @@
     pointer-events: none;
 
     mix-blend-mode: screen;
-    opacity: 0.1;">
+    opacity: 0.035;">
 
 
 <script src="js/poi.js"></script>

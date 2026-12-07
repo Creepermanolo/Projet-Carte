@@ -20,7 +20,6 @@ try {
             p.position_Y,
 
             t.name AS type_name,
-            t.color AS type_color,
 
             z.name AS zone_name
 
