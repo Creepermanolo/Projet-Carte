@@ -92,7 +92,13 @@
       var mag = L.icon({iconUrl:'ico_mag.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
       var pin = L.icon({iconUrl:'ico_pin.png',iconSize:[48, 48], iconAnchor:[6, 36], popupAnchor:[0, -32]});
 
-      
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.setAttribute("preserveAspectRatio", "none");
+      L.svgOverlay(svg, bounds, { interactive: false }).addTo(map);
+
 
     </script>
     <div class="side">
@@ -147,6 +153,8 @@
 
 
 <script src="js/poi.js"></script>
+<script src="js/masques.js"></script>
+
 </body>
 
 </html>

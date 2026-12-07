@@ -7,6 +7,8 @@ const icons = {
     5: ora  // Run&Gun
 };
 
+const poiMarkers = {};
+
 // Récupération des POI
 async function loadPOI() {
     try {
@@ -24,6 +26,16 @@ async function loadPOI() {
 
         pois.forEach(poi => {
 
+            // Ne pas recréer les marqueurs déjà affichés
+            if (poiMarkers[poi.poi_id]) {
+                return;
+            }
+            
+            // Ne pas afficher les points cachés par des masques et en état caché
+            if (poi.zone_status === "not_discovered") {
+                return;
+            }
+            
             // Sélection de l'icône par identifiant
             const icon = icons[Number(poi.poi_type_id)];
 
@@ -45,6 +57,8 @@ async function loadPOI() {
                 ],
                 { icon: icon }
             ).addTo(map);
+
+            poiMarkers[poi.poi_id] = marker;
 
             // Informations du POI
             marker.bindPopup(`

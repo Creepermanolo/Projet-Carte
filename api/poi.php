@@ -8,6 +8,7 @@ try {
 
     // Identifiant de la carte
     $map_id = isset($_GET["map_id"]) ? intval($_GET["map_id"]) : 1;
+    $user_id = 1;
 
     // Requête SQL
     $sql = "
@@ -21,15 +22,27 @@ try {
 
             t.name AS type_name,
 
-            z.name AS zone_name
+            z.name AS zone_name,
+            z.zone_id,
+
+            COALESCE(upp.status, 'not_discovered') AS poi_status,
+            COALESCE(uzp.status, 'not_discovered') AS zone_status
 
         FROM Points_of_Interest p
 
         LEFT JOIN POI_Types t
-             ON p.poi_type_id = t.poi_type_id
+            ON p.poi_type_id = t.poi_type_id
 
         LEFT JOIN Map_Zones z
             ON p.zone_id = z.zone_id
+        
+        LEFT JOIN User_POI_Progress upp
+            ON p.poi_id = upp.poi_id
+            AND upp.user_id = :poi_user_id
+
+        LEFT JOIN User_Zone_Progress uzp
+            ON z.zone_id = uzp.zone_id
+            AND uzp.user_id = :zone_user_id
 
         WHERE p.map_id = :map_id
     ";
@@ -37,7 +50,9 @@ try {
     $stmt = $db->prepare($sql);
 
     $stmt->execute([
-        "map_id" => $map_id
+        "map_id" => $map_id,
+        "poi_user_id" => $user_id,
+        "zone_user_id" => $user_id
     ]);
 
     $pois = $stmt->fetchAll(PDO::FETCH_ASSOC);
