@@ -159,9 +159,9 @@ CREATE TABLE User_Zone_Progress (
 INSERT INTO Users
    (user_id, user_mail, password, name, Max_zone)
 VALUES
-   (1, 'u4546006479@gmail.com', 'J-b1210', 'Jean-Baptiste', 1),
-   (2, 'lebgdu58@gmail.com', 'lebg', 'Thibault', 1),
-   (3, 'manolo.martinezcor@gmail.com', 'manolo1234', 'Manolo', 1);
+   (1, 'u4546006479@gmail.com', '$2y$10$buNP0RkfnXSrrU6DQrcrC.Nuc95J6RGxKgeTa/CcIjN0r01yk7dMy', 'Jean-Baptiste', 1),
+   (2, 'lebgdu58@gmail.com', '$2y$10$BrKH4vhzwxqlmmOU25Xzq.egt8u4WJihu0SN9tD.KQTQRjkeALWjm', 'Thibault', 1),
+   (3, 'manolo.martinezcor@gmail.com', '$2y$10$eS.F4Kc8W.2WOLU0bYtWi.I3/pxYheTJnSM0Pn/FQBAISXJpxVlG2', 'Manolo', 1);
 
 INSERT INTO Maps
    (map_id, game_name, description, image)
