@@ -235,3 +235,121 @@ form{
     font-family: "porky";
     margin-top: 0;
 }
+
+
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #222;
+    background-image: url("side.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-container {
+    width: 90%;
+    max-width: 450px;
+    padding: 2.5vw;
+
+    background: rgba(255, 255, 255, 0.95);
+    color: #222;
+
+    border-radius: 0.5vw;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+.login-container h1 {
+    color: #222;
+    font-size: 2.5em;
+    margin-top: 0;
+    margin-bottom: 0.5em;
+}
+
+.login-container p {
+    font-family: "copse";
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 8px;
+}
+
+.login-field label {
+    font-family: "copse";
+    color: #222;
+}
+
+.login-field input {
+    width: 100%;
+    height: 42px;
+    padding: 10px;
+
+    border: 1px solid #777;
+    border-radius: 5px;
+
+    font-family: "copse";
+    font-size: 15px;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #222;
+    color: white;
+
+    font-family: "porky";
+    font-size: 1.3em;
+
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.login-container button:hover {
+    background-color: #b58b36;
+    transform: scale(1.03);
+}
+
+.login-register {
+    margin-top: 25px;
+}
+
+.login-container a {
+    color: #9a7023;
+}
+
+.login-container a:hover {
+    color: #222;
+}
+
+.login-back {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.login-page #page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100vw;
+    height: 100vh;
+}
+
