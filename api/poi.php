@@ -25,7 +25,13 @@ try {
             z.name AS zone_name,
             z.zone_id,
 
-            COALESCE(upp.status, 'not_discovered') AS poi_status,
+            COALESCE(
+                upp.status,
+                CASE
+                    WHEN p.zone_id = 1 THEN 'discovered'
+                    ELSE 'not_discovered'
+                END
+            ) AS poi_status,
             COALESCE(uzp.status, 'not_discovered') AS zone_status
 
         FROM Points_of_Interest p

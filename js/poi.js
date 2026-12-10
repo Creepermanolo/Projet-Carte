@@ -56,8 +56,9 @@ async function loadPOI() {
                     Number(poi.position_X)
                 ],
                 { icon: icon }
-            ).addTo(map);
+            );
 
+            marker.poiData = poi;
             poiMarkers[poi.poi_id] = marker;
 
             // Informations du POI
@@ -77,6 +78,10 @@ async function loadPOI() {
             marker.on("click", function () {
                 afficherDetailsPOI(poi.poi_id);
             });
+
+            if (isPOIVisible(poi)) {
+                marker.addTo(map);
+            }
         });
 
         console.log(pois.length + " POI récupérés !");
@@ -104,7 +109,6 @@ async function afficherDetailsPOI(poiId) {
 
         console.log("Données reçues :", data);
 
-
         const info = document.getElementById("info");
 
         info.replaceChildren();
@@ -116,35 +120,35 @@ async function afficherDetailsPOI(poiId) {
             info.append(description_pnj);
         }
         else if (data.lore){
-        const titre = document.createElement("h2");
-        titre.textContent = data.lore ?? "";
+            const titre = document.createElement("h2");
+            titre.textContent = data.lore ?? "";
 
-        const particularities = document.createElement("p");
-        particularities.textContent = data.particularities ?? "";
+            const particularities = document.createElement("p");
+            particularities.textContent = data.particularities ?? "";
 
-        const statistics = document.createElement("p");
-        statistics.textContent = data.statistics ?? "";
+            const statistics = document.createElement("p");
+            statistics.textContent = data.statistics ?? "";
 
-        const buttontips = document.createElement("button");
-        buttontips.textContent = "Spoiler : astuces";
+            const buttontips = document.createElement("button");
+            buttontips.textContent = "Spoiler : astuces";
 
-        const tips = document.createElement("p");
-        tips.textContent = data.tips ?? "";
-        tips.style.display = "none";
+            const tips = document.createElement("p");
+            tips.textContent = data.tips ?? "";
+            tips.style.display = "none";
 
-        buttontips.addEventListener("click", function(){
-            if(tips.style.display == "none"){
-                tips.style.display = "block";
-                buttontips.textContent = "Masquer les astuces";
-            } 
-            else{
-                tips.style.display = "none";
-                buttontips.textContent = "Spoiler : astuces";
-            }
+            buttontips.addEventListener("click", function(){
+                if(tips.style.display == "none"){
+                    tips.style.display = "block";
+                    buttontips.textContent = "Masquer les astuces";
+                } 
+                else{
+                    tips.style.display = "none";
+                    buttontips.textContent = "Spoiler : astuces";
+                }
 
-        });
+            });
 
-        info.append(titre, particularities, statistics, buttontips, tips);
+            info.append(titre, particularities, statistics, buttontips, tips);
         } 
         else if(data.items){
             const titre_shop = document.createElement("h2");
