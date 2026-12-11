@@ -37,6 +37,8 @@ function setMaskPopup(name, zoneName, zoneID, zones) {
             .setContent(popupContent)
             .openOn(map);
 
+        
+
         popupContent.querySelector("#discoverZone").addEventListener("click", () => {
             discoverZone(name, zoneID, zones);
         });

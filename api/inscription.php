@@ -32,7 +32,16 @@ if (isset($_POST['user_mail']) && isset($_POST['password']) && isset($_POST['nam
 
     $stmt->execute(["user_mail" => $user_mail, "password" => $password, "name" => $name]);
 
-    header("Location: ../index.html");
+    $user_id = $db->lastInsertId();
+
+    $stmt_zone = $db->prepare("
+        INSERT INTO User_Zone_Progress (user_id, zone_id, status)
+        VALUES (:user_id, 1, 'discovered')
+    ");
+
+    $stmt_zone->execute(["user_id" => $user_id]);
+
+    header("Location: ../login.php");
      exit;
     }
 
