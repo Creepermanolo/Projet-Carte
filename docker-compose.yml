@@ -1,0 +1,48 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM php:8.4-apache
+        RUN docker-php-ext-install pdo_mysql mysqli
+        RUN a2enmod rewrite
+        # Empêche Apache de servir .env, .git, docker-compose.yml, etc.
+        RUN printf '%s\n' '<FilesMatch "^(\.|docker-compose)">' 'Require all denied' '</FilesMatch>' '<DirectoryMatch "/\.">' 'Require all denied' '</DirectoryMatch>' > /etc/apache2/conf-available/protect.conf && a2enconf protect
+    ports:
+      - "${WEB_PORT:-8000}:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "${PMA_PORT:-8080}:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

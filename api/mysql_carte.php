@@ -1,6 +1,6 @@
 <?php
 
-const HOST = 'localhost';
+$HOST = $_ENV['DB_HOST'] ?? 'localhost';
 const PORT = 3306;
 const NAME = 'My_map';
 const USER = 'root';
@@ -10,7 +10,7 @@ try {
     $db = new PDO(
         sprintf(
             'mysql:host=%s;dbname=%s;port=%s;charset=utf8mb4',
-            HOST,
+            $HOST,
             NAME,
             PORT
         ),
