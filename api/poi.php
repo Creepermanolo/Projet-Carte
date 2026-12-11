@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 header("Content-Type: application/json; charset=utf-8");
 
 require_once "mysql_carte.php";
@@ -8,7 +10,7 @@ try {
 
     // Identifiant de la carte
     $map_id = isset($_GET["map_id"]) ? intval($_GET["map_id"]) : 1;
-    $user_id = 1;
+    $user_id = $_SESSION["user_id"];
 
     // Requête SQL
     $sql = "

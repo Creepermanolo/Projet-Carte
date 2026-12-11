@@ -398,6 +398,8 @@ VALUES
 INSERT INTO User_Zone_Progress (user_id, zone_id, status)
 VALUES
 (1, 1, 'discovered'),
+(2, 1, 'discovered'),
+(3, 1, 'discovered'),
 (1, 2, 'not_discovered'),
 (1, 3, 'not_discovered'),
 (1, 4, 'not_discovered'),
