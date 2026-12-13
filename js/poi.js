@@ -91,6 +91,27 @@ async function loadPOI() {
     }
 }
 
+async function enregistrerProgression(poiId, checkbox){
+    try{
+        const response = await fetch("api/poi_progress.php", {
+        method: "POST",
+        body: JSON.stringify({
+        poi_id: poiId,
+        completed: checkbox.checked
+        })
+    });
+
+    const data = await response.json();
+
+    poiMarkers[poiId].poiData.poi_status = data.status;
+
+    }  catch (error) {
+        console.error(error);
+        checkbox.checked = !checkbox.checked;
+        alert("Impossible d'enregistrer la progression.");
+    }
+}
+
 async function afficherDetailsPOI(poiId) {
     try {
         console.log("Récupération du POI :", poiId);
@@ -117,7 +138,21 @@ async function afficherDetailsPOI(poiId) {
             const description_pnj = document.createElement("h2");
             description_pnj.textContent = data.npc_description;
 
-            info.append(description_pnj);
+            const label_pnj = document.createElement("label");
+            label_pnj.textContent = "Complété :";
+            const chekbox_pnj = document.createElement("input");
+            chekbox_pnj.type = "checkbox";
+
+            chekbox_pnj.checked = poiMarkers[poiId].poiData.poi_status === "completed";
+
+            chekbox_pnj.addEventListener("change", function() {
+                enregistrerProgression(poiId, chekbox_pnj);
+            });
+
+            const container = document.createElement("div");
+            container.style.paddingBottom = "15px";
+            container.append(label_pnj, chekbox_pnj);
+            info.append(container, description_pnj);
         }
         else if (data.lore){
             const titre = document.createElement("h2");
@@ -148,7 +183,22 @@ async function afficherDetailsPOI(poiId) {
 
             });
 
-            info.append(titre, particularities, statistics, buttontips, tips);
+            const label_boss = document.createElement("label");
+            label_boss.textContent = "Complété :";
+            const chekbox_boss = document.createElement("input");
+            chekbox_boss.type = "checkbox";
+
+            chekbox_boss.checked = poiMarkers[poiId].poiData.poi_status === "completed";
+
+            chekbox_boss.addEventListener("change", function() {
+                enregistrerProgression(poiId, chekbox_boss);
+            });
+
+            const container = document.createElement("div");
+            container.style.paddingBottom = "15px";
+            container.append(label_boss, chekbox_boss);
+
+            info.append(container, titre, particularities, statistics, buttontips, tips);
         } 
         else if(data.items){
             const titre_shop = document.createElement("h2");
