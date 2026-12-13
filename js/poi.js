@@ -7,6 +7,7 @@ const icons = {
     5: ora  // Run&Gun
 };
 
+const poiObjects = {};
 const poiMarkers = {};
 
 // Récupération des POI
@@ -26,13 +27,14 @@ async function loadPOI() {
 
         pois.forEach(poi => {
 
-            // Ne pas recréer les marqueurs déjà affichés
-            if (poiMarkers[poi.poi_id]) {
+            // Ne pas recréer les points et marqueurs déjà affichés
+            if (poiObjects[poi.poi_id] && poiMarkers[poi.poi_id]) {
+                poiObjects[poi.poi_id] = poi;
                 return;
             }
             
             // Ne pas afficher les points cachés par des masques et en état caché
-            if (poi.zone_status === "not_discovered") {
+            if (poi.zone_status === "not_discovered" && poi.poi_status === "not_discovered") {
                 return;
             }
             
@@ -49,6 +51,8 @@ async function loadPOI() {
                 return;
             }
 
+            poiObjects[poi.poi_id] = poi;
+
             // Création du marqueur
             const marker = L.marker(
                 [
@@ -58,7 +62,6 @@ async function loadPOI() {
                 { icon: icon }
             );
 
-            marker.poiData = poi;
             poiMarkers[poi.poi_id] = marker;
 
             // Informations du POI
@@ -66,7 +69,7 @@ async function loadPOI() {
                 <b>${poi.name}</b>
                 <p>${poi.description ?? ""}</p>
                 <small>${poi.zone_name ?? ""}</small>
-            `);
+            `).addTo(map);
 
             marker.on("mouseover", function () {
                 this.openPopup();
@@ -78,11 +81,10 @@ async function loadPOI() {
             marker.on("click", function () {
                 afficherDetailsPOI(poi.poi_id);
             });
-
-            if (isPOIVisible(poi)) {
-                marker.addTo(map);
-            }
         });
+
+        refreshPoiFilters();
+        filterPOIMarkers();
 
         console.log(pois.length + " POI récupérés !");
 
@@ -94,18 +96,20 @@ async function loadPOI() {
 async function enregistrerProgression(poiId, checkbox){
     try{
         const response = await fetch("api/poi_progress.php", {
-        method: "POST",
-        body: JSON.stringify({
-        poi_id: poiId,
-        completed: checkbox.checked
-        })
-    });
+            method: "POST",
+            body: JSON.stringify({
+                poi_id: poiId,
+                completed: checkbox.checked
+            })
+        });
 
-    const data = await response.json();
+        const data = await response.json();
 
-    poiMarkers[poiId].poiData.poi_status = data.status;
+        poiObjects[poiId].poi_status = data.status;
 
-    }  catch (error) {
+        loadPOI();
+
+    } catch (error) {
         console.error(error);
         checkbox.checked = !checkbox.checked;
         alert("Impossible d'enregistrer la progression.");
@@ -143,7 +147,7 @@ async function afficherDetailsPOI(poiId) {
             const chekbox_pnj = document.createElement("input");
             chekbox_pnj.type = "checkbox";
 
-            chekbox_pnj.checked = poiMarkers[poiId].poiData.poi_status === "completed";
+            chekbox_pnj.checked = poiObjects[poiId].poi_status === "completed";
 
             chekbox_pnj.addEventListener("change", function() {
                 enregistrerProgression(poiId, chekbox_pnj);
@@ -188,7 +192,7 @@ async function afficherDetailsPOI(poiId) {
             const chekbox_boss = document.createElement("input");
             chekbox_boss.type = "checkbox";
 
-            chekbox_boss.checked = poiMarkers[poiId].poiData.poi_status === "completed";
+            chekbox_boss.checked = poiObjects[poiId].poi_status === "completed";
 
             chekbox_boss.addEventListener("change", function() {
                 enregistrerProgression(poiId, chekbox_boss);

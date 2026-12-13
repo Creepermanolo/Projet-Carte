@@ -9,28 +9,20 @@ const progressFiltersState = {
     }
 };
 
-const poiFiltersState = {
-    '1': {
-        label: "Boss",
-        checked: false
-    },
-    '2': {
-        label: "Personnages",
-        checked: false
-    },
-    '3': {
-        label: "Boutiques",
-        checked: false
-    },
-    '4': {
-        label: "Mausolées",
-        checked: false
-    },
-    '5': {
-        label: "Run & Gun",
-        checked: false
-    }
-};
+const poiFiltersState = {};
+
+function setupPoiFiltersState(poiObjects)
+{
+    Object.values(poiObjects).forEach(poi => {    
+        if (!(poi.poi_type_id in poiFiltersState))
+        {
+            poiFiltersState[poi.poi_type_id] = {
+                label: poi.type_name,
+                checked: false  
+            };
+        }
+    });
+}
 
 function isPOIVisible(poi) {
 
@@ -53,12 +45,10 @@ function filterPOIMarkers() {
 
     for (const poiId in poiMarkers) {
 
+        const poi = poiObjects[poiId];
         const marker = poiMarkers[poiId];
-        const poi = marker.poiData;
 
-        const visible =
-            poi.zone_status === "discovered" &&
-            isPOIVisible(poi);
+        const visible = isPOIVisible(poi);
 
         if (visible && !map.hasLayer(marker)) {
             marker.addTo(map);
@@ -104,6 +94,19 @@ function addFilters(filters, parent, icons = {})
     }
 }
 
+// Met à jour uniquement les filtres des types de POI
+function refreshPoiFilters()
+{
+    const container = document.getElementById("poi-filters");
+
+    // Si le conteneur n'existe pas, c'est que les filtres ne sont pas affichés : on ne touche à rien
+    if (!container) return;
+
+    setupPoiFiltersState(poiObjects);
+    container.replaceChildren();
+    addFilters(poiFiltersState, container, icons);
+}
+
 function filters()
 {
     const info = document.getElementById("info");
@@ -123,9 +126,20 @@ function filters()
     poiTitle.textContent = "Points d'intérêt";
     info.append(poiTitle);
 
-    addFilters(poiFiltersState, info, icons);
+    // Conteneur dédié aux cases des types de POI
+    const poiContainer = document.createElement("div");
+    poiContainer.id = "poi-filters";
+    info.append(poiContainer);
+
+    refreshPoiFilters();
 }
 
-document.addEventListener("DOMContentLoaded", filters);
+// Ne recrée pas le panneau des filtres s'il est déjà affiché
+map.on("click", (e) => {
+    if (!document.getElementById("poi-filters")) {
+        filters();
+    }
+});
 
-map.on("click", filters);
+// Chargement des filtres 
+filters();

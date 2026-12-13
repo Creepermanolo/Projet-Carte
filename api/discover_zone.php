@@ -78,6 +78,17 @@ try {
         "zone_id" => $zone_id
     ]);
 
+    // Requête 3 : Max_zone augmentée
+    $sql = "
+        UPDATE Users
+        SET Max_zone = Max_zone + 1
+        WHERE user_id = :user_id
+    ";
+    $stmt = $db->prepare($sql);
+    $stmt->execute([
+        "user_id" => $user_id
+    ]);
+
     $db->commit();
     echo json_encode(["success" => true]);
 

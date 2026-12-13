@@ -12,7 +12,7 @@ try {
     $map_id = isset($_GET["map_id"]) ? intval($_GET["map_id"]) : 1;
     $user_id = $_SESSION["user_id"];
 
-    // Requête SQL
+    // Requête 1
     $sql = "
         SELECT
             z.zone_id,
@@ -31,18 +31,32 @@ try {
 
         WHERE z.map_id = :map_id
     ";
-
     $stmt = $db->prepare($sql);
-
     $stmt->execute([
         "map_id" => $map_id,
         "user_id" => $user_id
     ]);
+    $zones = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $masks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Récupération de la zone max atteinte par l'utilisateur
+    $sql = "
+        SELECT Max_zone
+        FROM Users
+        WHERE user_id = :user_id
+    ";
+    $stmt = $db->prepare($sql);
+    $stmt->execute([
+        "user_id" => $user_id
+    ]);
+    $user_max_zone = $stmt->fetchColumn();
+
+    $data = array(
+        "zones" => $zones,
+        "user_max_zone" => $user_max_zone
+    );
 
     // Retour JSON
-    echo json_encode($masks, JSON_UNESCAPED_UNICODE);
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
 
 } catch (PDOException $e) {
 
