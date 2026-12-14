@@ -75,8 +75,8 @@ function setMaskPopup(name, zoneName, zoneID, data) {
 
 function setMask(name, points, zoneName, zoneID, data) {    
     name.setAttribute("points", points.map(([x, y]) => `${x},${y}`).join(" "));
-    name.setAttribute("fill", "#545454");
-    name.setAttribute("stroke", "#3d3d3d");
+    name.setAttribute("fill", "#222");
+    name.setAttribute("stroke", "#222");
     name.setAttribute("stroke-width", "2");
     name.setAttribute("stroke-linejoin", "round"); // angles arrondis
     name.setAttribute("stroke-linecap", "round"); // extrémités arrondies

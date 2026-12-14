@@ -35,12 +35,14 @@ body{
 }
 .side{
     background-image: url(side.png);
-    width: 25vw;
+    width: 20vw;
     height: 100vh;
     padding: 1vw;
     position: fixed;
     top: 0;
     left: 0;
+    display: flex;
+    flex-direction: column;
 }
 #page {
   filter: url("#rgb-split")  blur(1px);
@@ -50,8 +52,8 @@ body{
 
 #map {
       height: 100vh;
-      width: 75vw;
-      left: 25vw;
+      width: 80vw;
+      left: 20vw;
       overflow: hidden;
     }
 
@@ -103,7 +105,7 @@ h1{
     height: auto;
 }
 .foot{
-    letter-spacing: 0.5em;
+    letter-spacing: 0.25em;
     position : absolute;
     text-align: right;
     width: 100%;
@@ -174,6 +176,7 @@ form{
 
 .search-line button {
     flex: 0 0 auto;
+
     height: 42px;
     margin: 0;
     padding: 0 16px;
@@ -186,11 +189,13 @@ form{
     cursor: pointer;
     font-family: "porky";
     transition: all 0.25s;
+    text-align: center;
 }
 .search-line button:hover{
     background-color: #222;
     color: white;
-    font-size: 1.5rem;
+    font-weight: bold;
+
 }
 
 
@@ -228,6 +233,8 @@ form{
     border-radius: 0.5vw;
     padding: 1vw;
     margin-top: 1vw;
+    overflow-y: auto;
+    height: 100%;
 }
 
 .info h2{
@@ -367,6 +374,7 @@ form{
     font-family: "porky";
     padding: 0.5em;
     border-radius: 0.125em;
+    cursor: pointer;
 }
 
 .spoiler:hover{
