@@ -168,22 +168,23 @@ async function afficherDetailsPOI(poiId) {
             const statistics = document.createElement("p");
             statistics.textContent = data.statistics ?? "";
 
-            const buttontips = document.createElement("button");
-            buttontips.textContent = "Spoiler : astuces";
+        const buttontips = document.createElement("button");
+        buttontips.classList.add("spoiler")
+        buttontips.textContent = "+ Astuces";
 
             const tips = document.createElement("p");
             tips.textContent = data.tips ?? "";
             tips.style.display = "none";
 
-            buttontips.addEventListener("click", function(){
-                if(tips.style.display == "none"){
-                    tips.style.display = "block";
-                    buttontips.textContent = "Masquer les astuces";
-                } 
-                else{
-                    tips.style.display = "none";
-                    buttontips.textContent = "Spoiler : astuces";
-                }
+        buttontips.addEventListener("click", function(){
+            if(tips.style.display == "none"){
+                tips.style.display = "block";
+                buttontips.textContent = "- Astuces";
+            } 
+            else{
+                tips.style.display = "none";
+                buttontips.textContent = "+ Astuces";
+            }
 
             });
 

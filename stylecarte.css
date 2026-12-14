@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: 'porky';
-  src: url('Porky\ Bold.otf') format('truetype');
+  src: url('Hey_Comic.otf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
@@ -103,7 +103,7 @@ h1{
     height: auto;
 }
 .foot{
- 
+    letter-spacing: 0.5em;
     position : absolute;
     text-align: right;
     width: 100%;
@@ -355,3 +355,23 @@ form{
 
 
 
+
+
+.spoiler{
+    color: #333;
+    background-color: #ffffff;
+    transition: all 0.25s;
+    border: none;
+  
+    font-size: 1.5em;
+    font-family: "porky";
+    padding: 0.5em;
+    border-radius: 0.125em;
+}
+
+.spoiler:hover{
+    background-color: #222;
+    color: white;
+    border-radius: 0.25em;
+    
+}
