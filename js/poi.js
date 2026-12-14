@@ -69,7 +69,7 @@ async function loadPOI() {
                 <b>${poi.name}</b>
                 <p>${poi.description ?? ""}</p>
                 <small>${poi.zone_name ?? ""}</small>
-            `, {autoPan: false}).addTo(map);
+            `, {autoPan: false, closeButton: false}).addTo(map);
 
             marker.on("mouseover", function () {
                 this.openPopup();
