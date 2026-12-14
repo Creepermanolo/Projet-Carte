@@ -65,7 +65,7 @@ function setMaskPopup(name, zoneName, zoneID, data) {
             `;
         }
 
-        L.popup({ closeButton: false })
+        L.popup({ closeButton: false, autoPan: false})
             .setLatLng(map.mouseEventToLatLng(e))
             .setContent(popupContent)
             .openOn(map);
