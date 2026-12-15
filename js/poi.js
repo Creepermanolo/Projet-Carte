@@ -4,7 +4,8 @@ const icons = {
     2: blu, // PNJ : bleu
     3: gre, // Shop : vert
     4: pur,  // Mausolées : violet
-    5: ora  // Run&Gun
+    5: ora,  // Run&Gun
+    6: pin
 };
 
 const poiObjects = {};
