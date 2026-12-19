@@ -85,7 +85,6 @@ async function loadPOI() {
         });
 
         refreshPoiFilters();
-        filterPOIMarkers();
 
         console.log(pois.length + " POI récupérés !");
 
@@ -107,8 +106,7 @@ async function enregistrerProgression(poiId, checkbox){
         const data = await response.json();
 
         poiObjects[poiId].poi_status = data.status;
-
-        loadPOI();
+        filterPOIMarkers();
 
     } catch (error) {
         console.error(error);

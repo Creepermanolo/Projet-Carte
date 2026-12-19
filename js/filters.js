@@ -30,11 +30,11 @@ function isPOIVisible(poi) {
 
     const typeActive = Object.values(poiFiltersState).some(filter => filter.checked);
 
-    if (progressActive && !progressFiltersState[poi.poi_status].checked) {
+    if (progressActive && !progressFiltersState[poi.poi_status].checked) { // caché par un filtre de progression
         return false;
     }
 
-    if (typeActive && !poiFiltersState[String(poi.poi_type_id)].checked) {
+    if (typeActive && !poiFiltersState[poi.poi_type_id].checked) { // caché par un filtre de type
         return false;
     }
 
@@ -105,6 +105,22 @@ function refreshPoiFilters()
     setupPoiFiltersState(poiObjects);
     container.replaceChildren();
     addFilters(poiFiltersState, container, icons);
+}
+
+// Désactive uniquement les groupes de filtres qui cachent ce POI
+function unblockPOI(poi)
+{
+    const progressActive = Object.values(progressFiltersState).some(filter => filter.checked);
+    const typeActive = Object.values(poiFiltersState).some(filter => filter.checked);
+
+    if (progressActive && !progressFiltersState[poi.poi_status].checkednByProgress) { // caché par un filtre de progression
+        Object.values(progressFiltersState).forEach(filter => filter.checked = false);
+    }
+    if (typeActive && !poiFiltersState[String(poi.poi_type_id)].checked) { // caché par un filtre de type
+        Object.values(poiFiltersState).forEach(filter => filter.checked = false);
+    }
+
+    filterPOIMarkers();
 }
 
 function filters()
